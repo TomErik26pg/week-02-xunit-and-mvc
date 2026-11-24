@@ -9,6 +9,9 @@ public class ExerciseTests
     [InlineData(1, 4, true)]
     [InlineData(4, 4, true)]
     [InlineData(5, 4, false)]
+    [InlineData(0, 4, false)] //new
+    [InlineData(-1, 4, false)] //new
+    [InlineData(1, 0, false)] //new
     public void CanReserve_ReturnsExpectedDecision(int requested, int available, bool expected)
     {
         bool actual = SeatPolicy.CanReserve(requested, available);
