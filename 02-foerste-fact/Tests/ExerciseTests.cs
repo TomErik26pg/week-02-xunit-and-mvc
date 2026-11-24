@@ -16,5 +16,28 @@ public class ExerciseTests
         // Assert
         Assert.Equal(24, actual);
     }
-    // TODO: Skriv to selvstendige Fact-tester.
+
+    [Fact]
+    public void Calculate_ZeroCrewForFourDays_Returns0()
+    {
+        //Arrange
+        int crewCount = 0;
+        int days = 4;
+        //Act
+        int actual = FuelCalculator.Calculate(crewCount, days);
+        //Assert
+        Assert.Equal(0, actual);
+    }
+
+    [Fact]
+    public void Calculate_OneCrewForOneDay_Returns2()
+    {
+        //Arrange
+        int crewCount = 1;
+        int days = 1;
+        //Act
+        int actual = FuelCalculator.Calculate(crewCount, days);
+        //Assert
+        Assert.Equal(2, actual);
+    }
 }
