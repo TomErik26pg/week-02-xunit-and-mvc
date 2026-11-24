@@ -22,4 +22,13 @@ Hvilke filer endret jeg, og hvorfor?
 ExerciseTests.cs
 - utvidet esksisterende [Theory] med InlineData for å dekke ytterligere tilfeller
 
+SeatPolicy.cs
+- endret betingelsen [requested <= available] hvor originalt var '>', så ønsket reservasjon måtte alltid være (ledige_seter - 1) for å kunne oppfylles frem til 'less than or equal' ble introdusert.
+
 Svar på refleksjonsspørsmålene:
+Første feil var reservasjon av 4 seter når 4 var ledige
+
+Feilen skyldtes return verdi i SeatPolicy.cs brukte '<' (less than), og ikke '<=' (less than or equal)
+Dermed ble reservasjoner med like mange ønskede som ledige seter alltid avvist
+
+Etter oppretting av denne testen består nå alle test scenarioene.
