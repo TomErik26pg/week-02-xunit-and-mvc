@@ -21,7 +21,14 @@ public class MissionBoard
 
     public bool Complete(int id)
     {
-        // TODO: Finn oppdraget og deleger fullføring.
-        return false;
+        var task = _tasks.FirstOrDefault(t => t.Id == id);
+
+        if (task == null)
+        {
+            return false;
+        }
+
+        task.Complete();
+        return true;
     }
 }

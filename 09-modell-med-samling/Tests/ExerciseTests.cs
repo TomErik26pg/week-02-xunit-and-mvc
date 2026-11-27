@@ -52,4 +52,55 @@ public class ExerciseTests
         copy.Clear();
         Assert.Equal(1, board.Count);
     }
+
+    [Fact]
+    public void NewBoard_IsEmpty()
+    {
+        var board = new MissionBoard();
+
+        Assert.Equal(0, board.Count);
+        Assert.Empty(board.GetAll());
+    }
+
+    [Fact]
+    public void Complete_SameTaskTwice()
+    {
+        var board = new MissionBoard();
+        var task = board.Add("lad rover");
+
+        Assert.True(board.Complete(task.Id));
+        Assert.True(board.Complete(task.Id));
+
+        Assert.True(task.IsCompleted);
+        Assert.Equal(1, board.Count);
+    }
+
+    [Fact]
+    public void TwoBoards_HaveIndependentTasks()
+    {
+        var board1 = new MissionBoard();
+        var board2 = new MissionBoard();
+
+        var task1 = board1.Add("sjekk antenne");
+
+        Assert.Equal(1, board1.Count);
+        Assert.Equal(0, board2.Count);
+
+        var task2 = board2.Add("lad rover");
+
+        Assert.Equal(1, task1.Id);
+        Assert.Equal(1, task2.Id);
+        Assert.Equal(1, board2.Count);
+    }
+
+    [Fact]
+    public void GetAll_ReturnSameTaskObjects()
+    {
+        var board = new MissionBoard();
+        var task = board.Add("lad rover");
+
+        var copy = board.GetAll();
+
+        Assert.Same(task, copy[0]);
+    }
 }
