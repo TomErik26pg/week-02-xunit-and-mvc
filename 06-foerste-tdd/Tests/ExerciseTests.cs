@@ -13,5 +13,31 @@ public class ExerciseTests
         Assert.Equal("Sjekk antenne", task.Title);
         Assert.False(task.IsCompleted);
     }
-    // TODO: Skriv fullføringstesten før du implementerer Complete.
+    [Fact]
+    public void Complete_SetsIsCompletedToTrue()
+    {
+        //arrange
+        var task = new MissionTask(7, "sjekk antenne");
+
+        //act
+        task.Complete();
+
+        //assert
+        Assert.True(task.IsCompleted);
+    }
+    [Fact]
+    public void Complete_CalledTwice()
+    {
+        //arrange
+        var task = new MissionTask(7, "sjekk antenne");
+
+        //act
+        task.Complete();
+        task.Complete();
+
+        //assert
+        Assert.True(task.IsCompleted);
+        Assert.Equal(7, task.Id);
+        Assert.Equal("sjekk antenne", task.Title);
+    }
 }
