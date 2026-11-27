@@ -2,18 +2,20 @@ namespace SpaceAcademy;
 
 public static class LaunchPrice
 {
-    public static int Calculate(int n, bool p)
+    public static int Calculate(int numPassengers, bool isPriorityBoarding)
     {
-        int x = 0;
-        if (p)
+        int totalCost = numPassengers * 100;
+
+        if (isPriorityBoarding)
         {
-            x = n * 100;
-            x = x + n * 20;
+            totalCost += numPassengers * 20;
         }
-        else
-        {
-            x = n * 100;
-        }
-        return x;
+
+        return totalCost;
+
+        /* alternativt fordi jeg liker ternary
+        int pricePerPassenger = isPriorityBoarding ? 120 : 100;
+        return numPassenger * pricePerPassenger;
+        */
     }
 }
