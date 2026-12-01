@@ -55,7 +55,21 @@ public class MissionController
 
     private void CompleteTask()
     {
-        // TODO: Les ID, tolk tekst, kall modellen, vis resultat.
-        _view.ShowMessage("Fullføring er ikke koblet til ennå.");
+        string _id = _view.ReadInput("ID: ");
+        if (!int.TryParse(_id, out int id))
+        {
+            _view.ShowMessage("ID må være heltall.");
+            return;
+        }
+        else if (!_board.Complete(id))
+        {
+            _view.ShowMessage($"Fant ikke oppdrag med ID {id}.");
+            return;
+        }
+        else
+        {
+            _view.ShowMessage($"Oppdrag ID: {id}, status complete: {_board.Complete(id)}");
+            return;
+        }
     }
 }
