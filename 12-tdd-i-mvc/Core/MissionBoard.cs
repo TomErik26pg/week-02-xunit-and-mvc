@@ -1,5 +1,3 @@
-using System.Runtime.CompilerServices;
-
 namespace SpaceAcademy;
 
 public class MissionBoard
